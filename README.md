@@ -3,161 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miku Ask</title>
+  <title>Cho mình hỏi xíu nha</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
-
     body {
-      min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
-      background: #e6f9f8;
-      padding: 20px;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 3px solid #39c5bb;
-      border-radius: 24px;
-      padding: 28px 24px;
-      max-width: 440px;
-      width: 100%;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f0fbfb;
+      font-family: 'Arial', sans-serif;
+      flex-direction: column;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(57, 197, 187, 0.22);
+      padding: 20px;
+      overflow-x: hidden;
     }
 
-    .miku-img {
-      width: 210px;
-      max-width: 100%;
-      height: auto;
-      border-radius: 16px;
-      margin: 0 auto 18px;
-      display: block;
-      object-fit: cover;
+    .container {
+      max-width: 600px;
+      width: 100%;
     }
 
     h1 {
+      font-size: 2.2em;
       color: #0d7a73;
-      font-size: 1.5rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       line-height: 1.35;
     }
 
-    .btn-group {
+    .buttons {
+      margin-top: 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
       justify-content: center;
       align-items: center;
-      min-height: 60px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    button {
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    #yesBtn {
+    .yes-button {
+      font-size: 1.5em;
+      padding: 12px 26px;
       background-color: #39c5bb;
-      color: #fff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(57, 197, 187, 0.3);
     }
 
-    #yesBtn:hover {
+    .yes-button:hover {
       background-color: #2aa89f;
     }
 
-    #noBtn {
-      background-color: #f1f3f5;
-      color: #495057;
+    .no-button {
+      font-size: 1.5em;
+      padding: 12px 26px;
+      background-color: #ff6b81;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(255, 107, 129, 0.2);
     }
 
-    #noBtn:hover {
-      background-color: #e2e6ea;
+    .gif_container img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      margin-top: 24px;
+      box-shadow: 0 8px 24px rgba(57, 197, 187, 0.15);
     }
 
-    .message {
-      margin-top: 18px;
-      font-size: 1.15rem;
-      font-weight: 700;
+    #yesPage {
+      display: none;
+    }
+
+    .header_text {
+      font-size: 2.6em;
       color: #0d7a73;
-      min-height: 28px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img
-      class="miku-img"
-      src="tenor_gif3009573585633148300.gif"
-      alt="Hatsune Miku"
-    />
 
-    <h1 id="question">Làm người yêu mình nhé?</h1>
-
-    <div class="btn-group" id="btnGroup">
-      <button id="yesBtn">Đồng ý</button>
-      <button id="noBtn">Không nha</button>
+  <!-- Màn hình 1: Hỏi -->
+  <div class="container" id="askPage">
+    <h1>Làm người yêu mình nhé?</h1>
+    <div class="buttons">
+      <button class="yes-button" onclick="handleYesClick()">Đồng ý</button>
+      <button class="no-button" onclick="handleNoClick()">Không nha</button>
     </div>
+    <div class="gif_container">
+      <img
+        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8c3c3cbd-7a4c-43da-b1cb-0a207be30230/dixdo22-7f42f7c1-1344-4843-8334-4cbbb22cd9bb.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84YzNjM2NiZC03YTRjLTQzZGEtYjFjYi0wYTIwN2JlMzAyMzAvZGl4ZG8yMi03ZjQyZjdjMS0xMzQ0LTQ4NDMtODMzNC00Y2JiYjIyY2Q5YmIuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.XjOv2uL_Lllb4IACFJE0-TG6ij6mhCeK99mwXcmcC88"
+        alt="Hatsune Miku"
+      />
+    </div>
+  </div>
 
-    <div class="message" id="msg"></div>
+  <!-- Màn hình 2: Khi bấm Đồng ý -->
+  <div class="container" id="yesPage">
+    <h1 class="header_text">Biết ngay là sẽ đồng ý mà! 💙</h1>
+    <div class="gif_container">
+      <img
+        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8c3c3cbd-7a4c-43da-b1cb-0a207be30230/dixdo22-7f42f7c1-1344-4843-8334-4cbbb22cd9bb.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84YzNjM2NiZC03YTRjLTQzZGEtYjFjYi0wYTIwN2JlMzAyMzAvZGl4ZG8yMi03ZjQyZjdjMS0xMzQ0LTQ4NDMtODMzNC00Y2JiYjIyY2Q5YmIuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.XjOv2uL_Lllb4IACFJE0-TG6ij6mhCeK99mwXcmcC88"
+        alt="Hatsune Miku Happy"
+      />
+    </div>
   </div>
 
   <script>
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const msg = document.getElementById("msg");
-    const question = document.getElementById("question");
-    const btnGroup = document.getElementById("btnGroup");
-
-    let noClickCount = 0;
-    let yesFontSize = 1;
-    let yesPadY = 12;
-    let yesPadX = 24;
-
-    const noTexts = [
-      "Thật hả? :(",
-      "Nghĩ kỹ lại đi mà...",
-      "Đừng bấm nút này nữa!",
-      "Buồn lắm đó nha",
-      "Cho mình cơ hội đi mà",
-      "Thôi đừng từ chối nữa...",
-      "Bấm nút xanh bên kia đi!"
+    const messages = [
+      "Thật hả?",
+      "Chắc chưa đó??",
+      "Suy nghĩ kỹ lại đi mà...",
+      "Năn nỉ luôn á...",
+      "Nghĩ lại chút xíu thôi!",
+      "Từ chối là mình buồn lắm đó...",
+      "Buồn thật sự luôn á...",
+      "Siêu cấp buồn luôn rồi...",
+      "Thôi được rồi, không hỏi nữa...",
+      "Đùa thôi, bấm Đồng ý đi mà! 💙"
     ];
 
-    noBtn.addEventListener("click", () => {
-      noBtn.textContent = noTexts[Math.min(noClickCount, noTexts.length - 1)];
-      noClickCount++;
+    let messageIndex = 0;
 
-      yesFontSize += 0.35;
-      yesPadY += 5;
-      yesPadX += 10;
-      yesBtn.style.fontSize = yesFontSize + "rem";
-      yesBtn.style.padding = yesPadY + "px " + yesPadX + "px";
+    function handleNoClick() {
+      const noButton = document.querySelector(".no-button");
+      const yesButton = document.querySelector(".yes-button");
 
-      const noScale = Math.max(0.35, 1 - noClickCount * 0.1);
-      noBtn.style.transform = `scale(${noScale})`;
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
 
-      if (noClickCount >= 8) {
-        noBtn.style.display = "none";
-      }
-    });
+      const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+      yesButton.style.fontSize = `${currentSize * 1.5}px`;
+    }
 
-    yesBtn.addEventListener("click", () => {
-      question.textContent = "Biết ngay là sẽ đồng ý mà! 💙";
-      msg.textContent = "Chốt đơn luôn rồi nha!";
-      btnGroup.style.display = "none";
-    });
+    function handleYesClick() {
+      document.getElementById("askPage").style.display = "none";
+      document.getElementById("yesPage").style.display = "block";
+    }
   </script>
 </body>
 </html>
